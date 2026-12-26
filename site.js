@@ -40,6 +40,20 @@ function answer(question, lang) {
 for (const form of document.querySelectorAll('[data-confirm]')) form.addEventListener('submit', (e) => { if (!confirm(form.dataset.confirm)) e.preventDefault(); });
 document.querySelector('.copy')?.addEventListener('focus', (e) => e.target.select());
 
+// 영상은 보일 때만 재생합니다. 움직임 줄이기, 데이터 절약, 멈춤 버튼을 따릅니다.
+const films = [...document.querySelectorAll('.film')];
+const pause = document.querySelector('.pause');
+if (films.length && !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) {
+  let on = true;
+  const seen = new Set();
+  const sync = () => { for (const v of films) if (on && seen.has(v)) v.play().catch(() => {}); else v.pause(); };
+  const watch = new IntersectionObserver((list) => { for (const e of list) seen[e.isIntersecting ? 'add' : 'delete'](e.target); sync(); });
+  for (const v of films) watch.observe(v);
+  const label = pause.textContent;
+  pause.hidden = false;
+  pause.addEventListener('click', () => { on = !on; pause.textContent = on ? label : pause.dataset.play; sync(); });
+}
+
 const chat = document.querySelector('.chat');
 const log = chat.querySelector('.log');
 const input = chat.querySelector('input');
