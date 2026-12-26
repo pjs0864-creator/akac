@@ -41,7 +41,7 @@ for (const form of document.querySelectorAll('[data-confirm]')) form.addEventLis
 document.querySelector('.copy')?.addEventListener('focus', (e) => e.target.select());
 
 // 영상은 보일 때만 재생합니다. 움직임 줄이기, 데이터 절약, 멈춤 버튼을 따릅니다.
-const films = [...document.querySelectorAll('.film')];
+const films = [...document.querySelectorAll('video.film')];
 const pause = document.querySelector('.pause');
 if (films.length && !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) {
   let on = true;
